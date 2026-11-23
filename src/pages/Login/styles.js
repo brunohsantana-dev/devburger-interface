@@ -1,3 +1,4 @@
+import { Link as ReactLink } from 'react-router-dom'
 import styled from 'styled-components'
 
 import BackgroundLogin from '../../assets/login-page/leftwallpaper.jpg'
@@ -108,4 +109,8 @@ export const InputContainer = styled.div`
         height: 10px;
 
     }
+`
+export const NavigationLink = styled(ReactLink)`
+  text-decoration: none;
+  color: #fff;
 `

@@ -1,5 +1,6 @@
 import { yupResolver } from '@hookform/resolvers/yup'
 import { useForm } from 'react-hook-form'
+import { useNavigate } from 'react-router-dom'
 import { toast } from 'react-toastify'
 import * as yup from 'yup'
 import Logo from '../../assets/login-page/logo.png'
@@ -11,11 +12,14 @@ import {
   InputContainer,
   LeftContainer,
   Link,
+  NavigationLink,
   RightContainer,
   Title,
 } from './styles'
 
 export function Login() {
+  const navigate = useNavigate()
+
   const schema = yup
     .object({
       email: yup
@@ -37,18 +41,25 @@ export function Login() {
     resolver: yupResolver(schema),
   })
   const onSubmit = async (data) => {
-    const response = await toast.promise(
+    await toast.promise(
       api.post('/sessions', {
         email: data.email,
         password: data.password,
       }),
       {
         pending: 'Verificando dados',
-        success: 'Seja bem vindo(a)',
+        success: {
+          render() {
+            setTimeout(() => {
+              navigate('/')
+            }, 2000)
+
+            return 'Seja bem-vindo!'
+          },
+        },
         error: 'Email ou senha incorretos',
       },
     )
-    console.log(response)
   }
 
   return (
@@ -78,7 +89,10 @@ export function Login() {
 
           <Link>Esqueci minha senha</Link>
         </Form>
-        <Link>Nao possui conta? Clique aqui</Link>
+        <p>
+          Nao possui conta?{' '}
+          <NavigationLink to="/cadastro">Clique aqui</NavigationLink>
+        </p>
       </RightContainer>
     </Container>
   )
