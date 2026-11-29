@@ -32,7 +32,3 @@ export const Container = styled.section`
 
   min-height: 500px;
 `
-
-export const Content = styled.div`
-
-`

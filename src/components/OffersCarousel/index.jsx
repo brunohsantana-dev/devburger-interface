@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import 'react-multi-carousel/lib/styles.css'
 import CarouselImport from 'react-multi-carousel'
 import { api } from '../../services/api'
+import { formatPrice } from '../../utils/formatPrice'
 import { CardProduct } from '../CardProduct'
 import { Container, Title } from './styles'
 
@@ -15,7 +16,12 @@ export function OffersCarousel() {
     async function loadProducts() {
       const { data } = await api.get('/products')
 
-      const onlyOffers = data.filter((product) => product.offer === true)
+      const onlyOffers = data
+        .filter((product) => product.offer)
+        .map((product) => ({
+          currencyValue: formatPrice(product.price),
+          ...product,
+        }))
 
       setOffers(onlyOffers)
     }

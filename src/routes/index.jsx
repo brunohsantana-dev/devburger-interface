@@ -1,6 +1,7 @@
 import { createBrowserRouter } from 'react-router-dom'
 import { Home } from '../pages/Home'
 import { Login } from '../pages/Login'
+import { Menu } from '../pages/Menu'
 import { Register } from '../pages/Register'
 
 export const router = createBrowserRouter([
@@ -15,5 +16,9 @@ export const router = createBrowserRouter([
   {
     path: '/',
     element: <Home />,
+  },
+  {
+    path: '/cardapio',
+    element: <Menu />,
   },
 ])

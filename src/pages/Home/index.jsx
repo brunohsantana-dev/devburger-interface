@@ -1,6 +1,6 @@
 import { CategoriesCarousel } from '../../components/CategoriesCarousel'
 import { OffersCarousel } from '../../components/OffersCarousel'
-import { Banner, Container, Content } from './styles'
+import { Banner, Container } from './styles'
 
 export function Home() {
   return (
@@ -9,10 +9,10 @@ export function Home() {
         <h1>Bem-vindo(a)!</h1>
       </Banner>
       <Container>
-        <Content>
+        <div>
           <CategoriesCarousel />
           <OffersCarousel />
-        </Content>
+        </div>
       </Container>
     </div>
   )

@@ -4,12 +4,13 @@ export const Container = styled.div`
 display: flex;
 flex-direction: column;
 align-items: center;
-gap: 20px;
+gap: 35px;
 padding: 20px;
 border-radius: 8px;
 background-color: #ffffff;
 box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
 cursor: grab;
+position: relative;
 
 div {
     width: 100%;
@@ -17,6 +18,7 @@ div {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    gap: 8px;
 
 p {
     font-size: 18px;
