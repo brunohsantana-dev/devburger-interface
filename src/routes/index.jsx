@@ -1,4 +1,7 @@
 import { createBrowserRouter } from 'react-router-dom'
+import { Footer } from '../components/Footer'
+import { Header } from '../components/Header'
+import { Cart } from '../pages/Cart'
 import { Home } from '../pages/Home'
 import { Login } from '../pages/Login'
 import { Menu } from '../pages/Menu'
@@ -15,10 +18,20 @@ export const router = createBrowserRouter([
   },
   {
     path: '/',
-    element: <Home />,
+    element: (
+      <>
+        <Header />
+        <Home />
+        <Footer />
+      </>
+    ),
   },
   {
     path: '/cardapio',
     element: <Menu />,
+  },
+  {
+    path: '/carrinho',
+    element: <Cart />,
   },
 ])

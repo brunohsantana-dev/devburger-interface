@@ -5,9 +5,13 @@ export const api = axios.create({
 })
 
 api.interceptors.request.use((config) => {
-  const token = localStorage.getItem('token')
+  const userData = localStorage.getItem('devburger:userData')
 
-  config.headers.authorization = `Bearer ${token}`
+  const token = userData ? JSON.parse(userData).token : null
+
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`
+  }
 
   return config
 })

@@ -19,7 +19,7 @@ h1 {
 `
 
 export const Container = styled.section`
-  background-image:
+  background:
     linear-gradient(
       rgba(255, 255, 255, 0.5),
       rgba(255, 255, 255, 0.5)
@@ -30,5 +30,5 @@ export const Container = styled.section`
   background-repeat: no-repeat, repeat;
   background-position: center, center;
 
-  min-height: 500px;
+  min-height: 100vh;
 `

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
+import { BackToHome } from '../../components/BackToHome'
 import { CardProduct } from '../../components/CardProduct'
 import { api } from '../../services/api'
 import { formatPrice } from '../../utils/formatPrice'
@@ -78,6 +79,7 @@ export function Menu() {
           <span>Esse cardapio esta irresistivel</span>
         </h1>
       </Banner>
+      <BackToHome />
       <CategoryMenu>
         {categories.map((category) => (
           <CategoryButton
