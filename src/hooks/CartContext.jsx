@@ -28,7 +28,7 @@ export const CartProvider = ({ children }) => {
 
   const clearCart = () => {
     setCartProducts([])
-    localStorage.removeItem('devburger:cartInfo')
+    updateLocalStorage([])
   }
 
   const deleteProduct = (productId) => {
