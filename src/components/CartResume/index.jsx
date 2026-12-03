@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { toast } from 'react-toastify'
+
 import { useCart } from '../../hooks/CartContext'
 import { api } from '../../services/api'
 import { formatPrice } from '../../utils/formatPrice'
@@ -10,70 +11,53 @@ import { Container } from './styles'
 export function CartResume() {
   const [finalPrice, setFinalPrice] = useState(0)
   const [deliveryTax] = useState(500)
+  const [isSubmitting, setIsSubmitting] = useState(false)
+
   const navigate = useNavigate()
-  const { cartProducts, clearCart } = useCart()
+  const { cartProducts } = useCart()
 
   useEffect(() => {
     const sumAllItems = cartProducts.reduce((acc, product) => {
       return acc + product.price * product.quantity
     }, 0)
+
     setFinalPrice(sumAllItems)
   }, [cartProducts])
 
   const submitOrder = async () => {
+    if (isSubmitting || cartProducts.length === 0) {
+      return
+    }
+
     const products = cartProducts.map((product) => {
       return {
         id: product.id,
         quantity: product.quantity,
-        price: product.price,
       }
     })
 
-    try {
-      const { data } = await api.post('/create-payment-intent', { products })
+    setIsSubmitting(true)
 
-      navigate('/checkout', { state: data })
-    } catch (err) {
-      toast.error('Erro, tente novamente.', {
-        position: 'top-right',
-        autoClose: 5000,
-        hideProgressBar: false,
-        closeOnClick: true,
-        pauseOnHover: true,
-        draggable: true,
-        progress: undefined,
-        theme: 'light',
+    try {
+      const { data } = await api.post('/create-payment-intent', {
+        products,
       })
+
+      if (!data?.clientSecret) {
+        throw new Error('ClientSecret não recebido')
+      }
+
+      navigate('/checkout', {
+        state: data,
+      })
+    } catch (error) {
+      console.error('Falha ao iniciar pagamento:', error)
+
+      toast.error('Erro ao iniciar pagamento. Tente novamente.')
+    } finally {
+      setIsSubmitting(false)
     }
   }
-
-  //   try {
-  //     const { status, data: responseData } = await api.post(
-  //       '/orders',
-  //       { products },
-
-  //       {
-  //         validateStatus: () => true,
-  //       },
-  //     )
-
-  //     if (status === 201) {
-  //       clearCart()
-
-  //       toast.success('Pedido realizado com sucesso!')
-
-  //       setTimeout(() => {
-  //         navigate('/')
-  //       }, 2000)
-  //     } else if (status === 409) {
-  //       toast.error('Falha ao realizar o pedido.')
-  //     } else {
-  //       throw new Error()
-  //     }
-  //   } catch (error) {
-  //     toast.error('Erro de conexão. Tente novamente.')
-  //   }
-  // }
 
   return (
     <div>
@@ -93,7 +77,13 @@ export function CartResume() {
           <p>{formatPrice(finalPrice + deliveryTax)}</p>
         </div>
       </Container>
-      <Button onClick={submitOrder}>Finalizar Pedido</Button>
+
+      <Button
+        onClick={submitOrder}
+        disabled={isSubmitting || cartProducts.length === 0}
+      >
+        Finalizar Pedido
+      </Button>
     </div>
   )
 }
