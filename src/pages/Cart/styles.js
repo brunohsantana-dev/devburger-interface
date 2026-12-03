@@ -57,11 +57,18 @@ export const Title = styled.div`
 `
 
 export const Content = styled.div`
-    display: grid;
-    grid-template-columns: 1fr 28%;
-    width: 100%;
-    max-width: 1280px;
-    padding: 40px;
-    margin: 0 auto;
-    gap: 40px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 28%);
+  align-items: start;
+  width: 100%;
+  max-width: 1280px;
+  padding: 40px;
+  margin: 0 auto;
+  gap: 40px;
+
+  @media (max-width: 1100px) {
+    grid-template-columns: 1fr;
+    padding: 20px;
+    gap: 24px;
+  }
 `

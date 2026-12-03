@@ -15,14 +15,18 @@ export const Container = styled.div`
   }
 
 
+
 .container-top {
   display: grid;
-  grid-gap: 10px 50%;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  gap: 10px 12px;
 
   grid-template-areas:
     'title title'
     'items items-price'
     'delivery-tax delivery-tax-price';
+
+    
 }
 
 .title {
@@ -57,6 +61,13 @@ export const Container = styled.div`
 .delivery-tax-price {
   grid-area: delivery-tax-price;
   padding-right: 20px;
+}
+
+
+.items-price,
+.delivery-tax-price {
+  text-align: right;
+  white-space: nowrap;
 }
 
 

@@ -1,4 +1,6 @@
 export * from './Cart'
+export * from './Checkout'
+export * from './CompletedPayment'
 export * from './Home'
 export * from './Login'
 export * from './Menu'

@@ -1,9 +1,12 @@
 import styled from 'styled-components'
 
 export const ProductImage = styled.img`
-    height: 80px;
-    width: 80px;
-    border-radius: 16px;
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 12px;
+  display: block;
 `
 
 export const ButtonGroup = styled.div`
