@@ -8,7 +8,7 @@ export const HomeLink = styled(Link)`
   margin: 24px 40px;
   border-radius: 8px;
 
-  background-color: #9758a6;
+  background-color: ${(props) => props.theme.purple};
   color: #ffffff;
   font-size: 16px;
   font-weight: 700;
