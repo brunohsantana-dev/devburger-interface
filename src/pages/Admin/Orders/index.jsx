@@ -29,7 +29,11 @@ export function Orders() {
       try {
         const { data } = await api.get('/orders')
 
-        setOrders(data)
+        const sortedOrders = [...data].sort(
+          (a, b) => new Date(b.createdAt) - new Date(a.createdAt),
+        )
+
+        setOrders(sortedOrders)
       } catch (error) {
         console.error('Erro ao buscar pedidos:', error.response?.data ?? error)
       }
@@ -59,7 +63,12 @@ export function Orders() {
 
         <TableBody>
           {rows.map((row) => (
-            <Row key={row.orderId} row={row} />
+            <Row
+              key={row.orderId}
+              row={row}
+              orders={orders}
+              setOrders={setOrders}
+            />
           ))}
         </TableBody>
       </Table>

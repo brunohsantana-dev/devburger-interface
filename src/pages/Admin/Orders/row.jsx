@@ -12,9 +12,33 @@ import Typography from '@mui/material/Typography'
 import PropTypes from 'prop-types'
 import { Fragment, useId, useState } from 'react'
 
-export function Row({ row }) {
+import { api } from '../../../services/api'
+import { formatDate } from '../../../utils/formatDate'
+import { orderStatusOptions } from './orderStatus'
+import { SelectStatus } from './styles'
+
+export function Row({ row, setOrders }) {
   const [open, setOpen] = useState(false)
+  const [loading, setLoading] = useState(false)
   const detailsId = useId()
+
+  async function newStatusOrder(id, status) {
+    try {
+      setLoading(true)
+
+      await api.put(`/orders/${id}`, { status })
+
+      setOrders((previousOrders) =>
+        previousOrders.map((order) =>
+          order._id === id ? { ...order, status } : order,
+        ),
+      )
+    } catch (error) {
+      console.error('Erro ao atualizar status do pedido:', error)
+    } finally {
+      setLoading(false)
+    }
+  }
 
   return (
     <Fragment>
@@ -43,9 +67,35 @@ export function Row({ row }) {
 
         <TableCell align="right">{row.name}</TableCell>
 
-        <TableCell align="right">{row.date}</TableCell>
+        <TableCell align="right">{formatDate(row.date)}</TableCell>
 
-        <TableCell align="right">{row.status}</TableCell>
+        <TableCell align="right">
+          <SelectStatus
+            options={orderStatusOptions.filter((status) => status.id !== 0)}
+            placeholder="Status"
+            value={
+              orderStatusOptions.find(
+                (status) => status.value === row.status,
+              ) ?? null
+            }
+            menuPortalTarget={document.body}
+            menuPosition="fixed"
+            menuPlacement="auto"
+            styles={{
+              menuPortal: (base) => ({
+                ...base,
+                zIndex: 9999,
+              }),
+            }}
+            isLoading={loading}
+            isDisabled={loading}
+            onChange={(selectedOption) => {
+              if (selectedOption) {
+                newStatusOrder(row.orderId, selectedOption.value)
+              }
+            }}
+          />
+        </TableCell>
       </TableRow>
 
       <TableRow id={detailsId}>
@@ -108,6 +158,8 @@ export function Row({ row }) {
 }
 
 Row.propTypes = {
+  orders: PropTypes.array.isRequired,
+  setOrders: PropTypes.func.isRequired,
   row: PropTypes.shape({
     orderId: PropTypes.string.isRequired,
     name: PropTypes.string.isRequired,
