@@ -1,6 +1,7 @@
-import { createBrowserRouter } from 'react-router-dom'
-import { Footer } from '../components/Footer'
-import { Header } from '../components/Header'
+import { Route, Routes } from 'react-router-dom'
+
+import { AdminLayout } from '../layouts/AdminLayout'
+import { UserLayout } from '../layouts/UserLayout'
 import {
   Cart,
   Checkout,
@@ -10,42 +11,34 @@ import {
   Menu,
   Register,
 } from '../pages'
+import { EditProduct } from '../pages/Admin/EditProduct'
+import { NewProduct } from '../pages/Admin/NewProduct'
+import { Orders } from '../pages/Admin/Orders'
+import { Products } from '../pages/Admin/Products'
 
-export const router = createBrowserRouter([
-  {
-    path: '/login',
-    element: <Login />,
-  },
-  {
-    path: '/cadastro',
-    element: <Register />,
-  },
-  {
-    path: '/',
-    element: (
-      <>
-        <Header />
-        <Home />
-        <Footer />
-      </>
-    ),
-  },
-  {
-    path: '/cardapio',
-    element: <Menu />,
-  },
-  {
-    path: '/carrinho',
-    element: <Cart />,
-  },
+export function Router() {
+  return (
+    <Routes>
+      {/* Rotas do cliente */}
+      <Route path="/" element={<UserLayout />}>
+        <Route index element={<Home />} />
+        <Route path="cardapio" element={<Menu />} />
+        <Route path="carrinho" element={<Cart />} />
+        <Route path="checkout" element={<Checkout />} />
+        <Route path="completo" element={<CompletedPayment />} />
+      </Route>
 
-  {
-    path: '/checkout',
-    element: <Checkout />,
-  },
+      {/* Rotas administrativas */}
+      <Route path="/admin" element={<AdminLayout />}>
+        <Route path="pedidos" element={<Orders />} />
+        <Route path="novo-produto" element={<NewProduct />} />
+        <Route path="editar-produto" element={<EditProduct />} />
+        <Route path="produtos" element={<Products />} />
+      </Route>
 
-  {
-    path: '/completo',
-    element: <CompletedPayment />,
-  },
-])
+      {/* Rotas de autenticação */}
+      <Route path="/login" element={<Login />} />
+      <Route path="/cadastro" element={<Register />} />
+    </Routes>
+  )
+}
